@@ -34,7 +34,7 @@ galleriaItems.forEach((item, index) => {
     item.addEventListener('click', () => {
         currentImageIndex = index;
         const img = item.querySelector('img');
-        openLightbox(img.src);
+        openLightbox(img.dataset.full || img.src);
     });
 });
 
@@ -59,13 +59,15 @@ lightbox.addEventListener('click', (e) => {
 lightboxPrev.addEventListener('click', (e) => {
     e.stopPropagation();
     currentImageIndex = (currentImageIndex - 1 + allImages.length) % allImages.length;
-    lightboxImg.src = allImages[currentImageIndex].querySelector('img').src;
+    const im = allImages[currentImageIndex].querySelector('img');
+    lightboxImg.src = im.dataset.full || im.src;
 });
 
 lightboxNext.addEventListener('click', (e) => {
     e.stopPropagation();
     currentImageIndex = (currentImageIndex + 1) % allImages.length;
-    lightboxImg.src = allImages[currentImageIndex].querySelector('img').src;
+    const im = allImages[currentImageIndex].querySelector('img');
+    lightboxImg.src = im.dataset.full || im.src;
 });
 
 // Keyboard navigation

@@ -389,7 +389,7 @@ if (modalClose) {
 }
 
 // Chiudi modal cliccando fuori dall'immagine
-eventoModal.addEventListener('click', function (e) {
+if (eventoModal) eventoModal.addEventListener('click', function (e) {
     if (e.target === eventoModal) {
         eventoModal.classList.remove('active');
         document.body.style.overflow = '';
@@ -398,7 +398,7 @@ eventoModal.addEventListener('click', function (e) {
 
 // Chiudi modal con tasto ESC
 document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && eventoModal.classList.contains('active')) {
+    if (e.key === 'Escape' && eventoModal && eventoModal.classList.contains('active')) {
         eventoModal.classList.remove('active');
         document.body.style.overflow = '';
     }
@@ -567,7 +567,7 @@ albumItems.forEach(item => {
     item.addEventListener('click', function () {
         const img = this.querySelector('img');
         if (img) {
-            albumModalImg.src = img.src;
+            albumModalImg.src = img.dataset.full || img.src;
             albumModalImg.alt = img.alt;
             albumModal.classList.add('active');
             document.body.style.overflow = 'hidden';
