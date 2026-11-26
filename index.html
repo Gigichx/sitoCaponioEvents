@@ -23,9 +23,9 @@
             </a>
             <ul class="nav-links" id="navLinks">
                 <li><a href="#home">Home</a></li>
-                <!-- <li><a href="#eventi-programma">Eventi in Programma</a></li> -->
+                <li><a href="#eventi-programma">Eventi in Programma</a></li>
                 <li><a href="#servizi">Servizi</a></li>
-                <!-- <li><a href="#collaboratori">Collaboratori</a></li> -->
+                <li><a href="#collaboratori">Collaboratori</a></li>
                 <li><a href="#chi-siamo">Chi Siamo</a></li>
                 <li><a href="#artisti">Artisti</a></li>
                 <li><a href="#album">Album</a></li>
@@ -47,138 +47,70 @@
         </div>
     </section>
 
-        <!-- ==================== SEZIONE EVENTI IN PROGRAMMA — INIZIO (commentata temporaneamente) ====================
+        <!-- ==================== SEZIONE EVENTI IN PROGRAMMA — INIZIO ==================== -->
     <section id="eventi-programma">
-            <! -- Titolo e sottotitolo generale -- >
+            <!-- Titolo e sottotitolo generale -->
             <h2 class="section-title">Eventi in Programma</h2>
             <p class="section-subtitle">Scopri i nostri prossimi appuntamenti</p>
 
 
-            <! -- Carosello Bootstrap (IDENTICO AL TUO ORIGINALE) -- >
+            <!-- Carosello Bootstrap (IDENTICO AL TUO ORIGINALE) -->
             <div id="eventiCarousel" class="carousel slide section-carousel" data-bs-ride="carousel">
                 <div class="carousel-indicators">
                     <button type="button" data-bs-target="#eventiCarousel" data-bs-slide-to="0" class="active"
                         aria-current="true" aria-label="Slide 1"></button>
                     <button type="button" data-bs-target="#eventiCarousel" data-bs-slide-to="1"
                         aria-label="Slide 2"></button>
-                    <button type="button" data-bs-target="#eventiCarousel" data-bs-slide-to="2"
-                        aria-label="Slide 3"></button>
                 </div>
 
                 <div class="carousel-inner">
-        <! -- Slide 1 -- >
-        <div class="carousel-item active">
-            <div class="row g-4 justify-content-center">
+                    <!-- Slide 1 -->
+                    <div class="carousel-item active">
+                        <div class="row g-4 justify-content-center">
+                            <div class="col-6 col-md-4 col-lg-3 evento-col">
+                                <div class="evento-item" data-evento="1">
+                                    <div class="evento-poster">
+                                        <img src="https://files.fm/thumb_show.php?i=gkn3guu92m" alt="Evento 1">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-6 col-md-4 col-lg-3 evento-col">
+                                <div class="evento-item" data-evento="2">
+                                    <div class="evento-poster">
+                                        <img src="https://files.fm/thumb_show.php?i=f73vjafdev" alt="Evento 2">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-6 col-md-4 col-lg-3 evento-col">
+                                <div class="evento-item" data-evento="4">
+                                    <div class="evento-poster">
+                                        <img src="https://files.fm/thumb_show.php?i=djybhy54xd" alt="Evento 4">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-6 col-md-4 col-lg-3 evento-col">
+                                <div class="evento-item" data-evento="5">
+                                    <div class="evento-poster">
+                                        <img src="https://files.fm/thumb_show.php?i=mvyjkrfhj2" alt="Evento 5">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
 
-                <! -- Nuova Locandina 1 -- >
-                <div class="col-6 col-md-4 col-lg-3 evento-col">
-                    <div class="evento-item" data-evento="1">
-                        <div class="evento-poster">
-                            <img src="https://files.fm/thumb_show.php?i=gkn3guu92m" alt="Evento 1">
+                    <!-- Slide 2 -->
+                    <div class="carousel-item">
+                        <div class="row g-4 justify-content-center">
+                            <div class="col-6 col-md-4 col-lg-3 evento-col">
+                                <div class="evento-item" data-evento="11">
+                                    <div class="evento-poster">
+                                        <img src="https://files.fm/thumb_show.php?i=fxprpesc9h" alt="Evento 11">
+                                    </div>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
-
-                <! -- Nuova Locandina 2 -- >
-                <div class="col-6 col-md-4 col-lg-3 evento-col">
-                    <div class="evento-item" data-evento="2">
-                        <div class="evento-poster">
-                            <img src="https://files.fm/thumb_show.php?i=f73vjafdev" alt="Evento 2">
-                        </div>
-                    </div>
-                </div>
-
-                <! -- Vecchio Evento 1 -- >
-                <div class="col-6 col-md-4 col-lg-3 evento-col">
-                    <div class="evento-item" data-evento="3">
-                        <div class="evento-poster">
-                            <img src="https://files.fm/thumb_show.php?i=ugtq79vx7j" alt="Evento 3">
-                        </div>
-                    </div>
-                </div>
-
-                <! -- Vecchio Evento 2 -- >
-                <div class="col-6 col-md-4 col-lg-3 evento-col">
-                    <div class="evento-item" data-evento="4">
-                        <div class="evento-poster">
-                            <img src="https://files.fm/thumb_show.php?i=djybhy54xd" alt="Evento 4">
-                        </div>
-                    </div>
-                </div>
-
-            </div>
-        </div>
-
-        <! -- Slide 2 -- >
-        <div class="carousel-item">
-            <div class="row g-4 justify-content-center">
-
-                <div class="col-6 col-md-4 col-lg-3 evento-col">
-                    <div class="evento-item" data-evento="5">
-                        <div class="evento-poster">
-                            <img src="https://files.fm/thumb_show.php?i=mvyjkrfhj2" alt="Evento 5">
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-6 col-md-4 col-lg-3 evento-col">
-                    <div class="evento-item" data-evento="6">
-                        <div class="evento-poster">
-                            <img src="https://files.fm/thumb_show.php?i=787fv94jae" alt="Evento 6">
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-6 col-md-4 col-lg-3 evento-col">
-                    <div class="evento-item" data-evento="7">
-                        <div class="evento-poster">
-                            <img src="https://files.fm/thumb_show.php?i=22rsr7g3xv" alt="Evento 7">
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-6 col-md-4 col-lg-3 evento-col">
-                    <div class="evento-item" data-evento="8">
-                        <div class="evento-poster">
-                            <img src="https://files.fm/thumb_show.php?i=26qyrv72zj" alt="Evento 8">
-                        </div>
-                    </div>
-                </div>
-
-            </div>
-        </div>
-
-        <! -- Slide 3 -- >
-        <div class="carousel-item">
-            <div class="row g-4 justify-content-center">
-
-                <div class="col-6 col-md-4 col-lg-3 evento-col">
-                    <div class="evento-item" data-evento="9">
-                        <div class="evento-poster">
-                            <img src="https://files.fm/thumb_show.php?i=bu3dkfpgzr" alt="Evento 9">
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-6 col-md-4 col-lg-3 evento-col">
-                    <div class="evento-item" data-evento="10">
-                        <div class="evento-poster">
-                            <img src="https://files.fm/thumb_show.php?i=kwxw388zmw" alt="Evento 10">
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-6 col-md-4 col-lg-3 evento-col">
-                    <div class="evento-item" data-evento="11">
-                        <div class="evento-poster">
-                            <img src="https://files.fm/thumb_show.php?i=fxprpesc9h" alt="Evento 11">
-                        </div>
-                    </div>
-                </div>
-
-            </div>
-        </div>
-    </div>
 
                 <button class="carousel-control-prev" type="button" data-bs-target="#eventiCarousel" data-bs-slide="prev">
                     <span class="carousel-control-prev-icon" aria-hidden="true"></span>
@@ -189,12 +121,11 @@
                     <span class="visually-hidden">Successivo</span>
                 </button>
             </div>
-            </div>
         </section>
-    ==================== SEZIONE EVENTI IN PROGRAMMA — FINE ==================== -->
+        <!-- ==================== SEZIONE EVENTI IN PROGRAMMA — FINE ==================== -->
 
-        <!-- ==================== MODAL EVENTI — INIZIO (commentata temporaneamente) ====================
-    <! -- MODAL -- >
+        <!-- ==================== MODAL EVENTI — INIZIO ==================== -->
+    <!-- MODAL -->
         <div id="eventoModal" class="evento-modal">
             <div class="evento-modal-content">
                 <span class="evento-modal-close">&times;</span>
@@ -204,7 +135,7 @@
             </div>
         </div>
 
-    ==================== MODAL EVENTI — FINE ==================== -->
+        <!-- ==================== MODAL EVENTI — FINE ==================== -->
 
     <!-- Sezione Servizi -->
     <section id="servizi">
@@ -258,8 +189,8 @@
         </div>
     </section>
 
-        <!-- ==================== SEZIONE COLLABORATORI — INIZIO (commentata temporaneamente) ====================
-    <! -- Collaboratori Section -- >
+        <!-- ==================== SEZIONE COLLABORATORI — INIZIO ==================== -->
+    <!-- Collaboratori Section -->
         <section id="collaboratori">
             <h2 class="section-title">Collaboratori</h2>
             <div id="collaboratoriCarousel" class="carousel slide section-carousel" data-bs-ride="carousel">
@@ -291,21 +222,6 @@
                                             title="Clicca per aprire il portfolio">
                                             <i class="fa-solid fa-share-from-square"></i>
                                         </span>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-12 col-md-6 col-lg-4">
-                                <div class="collaboratore-card text-center h-100">
-                                    <div class="collaboratore-avatar"><img src="https://files.fm/thumb.php?i=dpjzzg2uz2"
-                                            alt="Laboratorio Compagnia Teatrale Reforma "></div>
-                                    <h3><strong>Laboratorio Compagnia Teatrale Reforma </strong></h3>
-                                    <p class="collaboratore-role">Associazione</p>
-                                    <p class="collaboratore-description">Produzioni teatrali, Laboratori artistici,
-                                        Promozione culturale, del territorio e tradizioni popolari, Progetti d'inclusione,
-                                        Collaborazione con enti e istituzioni</p>
-                                    <div class="collaboratore-tags">
-                                        <span>Teatro</span>
-                                        <span>Associazione</span>
                                     </div>
                                 </div>
                             </div>
@@ -429,7 +345,7 @@
                 </button>
             </div>
         </section>
-    ==================== SEZIONE COLLABORATORI — FINE ==================== -->
+        <!-- ==================== SEZIONE COLLABORATORI — FINE ==================== -->
 
     <!-- About Section -->
     <section id="chi-siamo">
@@ -509,6 +425,8 @@
                     aria-label="Slide 3"></button>
                 <button type="button" data-bs-target="#artistiCarousel" data-bs-slide-to="3"
                     aria-label="Slide 4"></button>
+                <button type="button" data-bs-target="#artistiCarousel" data-bs-slide-to="4"
+                    aria-label="Slide 5"></button>
             </div>
 
             <div class="carousel-inner">
@@ -773,6 +691,63 @@
                         
 
 
+                <!-- Slide 5 -->
+                <div class="carousel-item">
+                    <div class="row g-4 justify-content-center">
+                        <div class="col-md-6 col-lg-3">
+                            <div class="artista-card text-center h-100">
+                                <div class="artista-image-container">
+                                    <img src="static/CSS/IMG/artisti/voce.jpg" alt="Voce e musica dal vivo">
+                                </div>
+                                <div class="artista-content">
+                                    <p class="artista-role">Voce e Musica dal vivo</p>
+                                    <p class="artista-description">Una serata, una voce, tante emozioni. La musica dal vivo è quel dettaglio che cambia completamente l'atmosfera di un evento: passione, eleganza e un repertorio pensato per eventi privati, feste, cerimonie e serate speciali. Crea la tua atmosfera: al resto pensa la musica.</p>
+                                    <div class="artista-tags"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6 col-lg-3">
+                            <div class="artista-card text-center h-100">
+                                <div class="artista-image-container">
+                                    <img src="static/CSS/IMG/artisti/pizzica.jpg" alt="Pizzica salentina">
+                                </div>
+                                <div class="artista-content">
+                                    <p class="artista-role">Pizzica</p>
+                                    <p class="artista-description">Tradizione, energia e passione si incontrano in uno spettacolo che porta con sé tutta l'anima del Salento. Un'esplosione di ritmo, musica e colori capace di coinvolgere il pubblico e rendere ogni evento un'esperienza indimenticabile.</p>
+                                    <div class="artista-tags"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6 col-lg-3">
+                            <div class="artista-card text-center h-100">
+                                <div class="artista-image-container">
+                                    <img src="static/CSS/IMG/artisti/danza-orientale.jpg" alt="Danza orientale">
+                                </div>
+                                <div class="artista-content">
+                                    <p class="artista-role">Danza orientale</p>
+                                    <p class="artista-description">Eleganza, fascino, musica e passione per uno spettacolo che cattura gli sguardi e regala emozioni indimenticabili. La magia della danza orientale arriva al tuo evento e lo rende unico.</p>
+                                    <div class="artista-tags"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6 col-lg-3">
+                            <div class="artista-card text-center h-100">
+                                <div class="artista-image-container">
+                                    <img src="static/CSS/IMG/artisti/dj.jpg" alt="DJ set">
+                                </div>
+                                <div class="artista-content">
+                                    <p class="artista-role">DJ Set</p>
+                                    <p class="artista-description">Le emozioni si vivono, la musica le rende indimenticabili. La colonna sonora perfetta per ogni evento: sound ricercato, energia e mix coinvolgenti per creare l'atmosfera giusta in ogni occasione.</p>
+                                    <div class="artista-tags"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
             </div> <!-- fine carousel-inner -->
 
             <button class="carousel-control-prev" type="button" data-bs-target="#artistiCarousel" data-bs-slide="prev">
@@ -811,7 +786,7 @@
                 </div>
             </div>
             <div class="album-preview-item" data-album="4">
-                <img src="static/CSS/IMG/galleria/thumbs/2026-11-24_084336.jpg" data-full="static/CSS/IMG/galleria/2026-11-24_084336.jpg" loading="lazy" alt="Evento 4">
+                <img src="static/CSS/IMG/galleria/thumbs/2026-11-24_084313.jpg" data-full="static/CSS/IMG/galleria/2026-11-24_084313.jpg" loading="lazy" alt="Evento 4">
                 <div class="album-overlay">
                     <i class="fas fa-search-plus"></i>
                 </div>
