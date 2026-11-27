@@ -24,12 +24,22 @@
     const sezione = document.getElementById('recensioni');
     if (!sezione) return;
 
-    // Senza configurazione la sezione (e la voce di menu) resta nascosta,
-    // così il sito online non mostra un modulo che non può funzionare.
+    // Senza configurazione la sezione resta visibile ma in stato "in arrivo":
+    // niente modulo finché non c'è un servizio a cui inviare le recensioni.
     if (!configurazioneCompleta) {
-        sezione.hidden = true;
-        const voceMenu = document.querySelector('#navLinks a[href="#recensioni"], #navLinks a[href$="#recensioni"]');
-        if (voceMenu && voceMenu.parentElement) voceMenu.parentElement.hidden = true;
+        const grigliaVuota = document.getElementById('recensioniGrid');
+        if (grigliaVuota) {
+            const nota = document.createElement('p');
+            nota.className = 'recensioni-vuote';
+            nota.textContent = 'Le recensioni saranno attive a breve: torna presto per leggere le esperienze di chi ha scelto Caponio Events.';
+            grigliaVuota.replaceChildren(nota);
+        }
+        const punteggio = sezione.querySelector('.recensioni-punteggio');
+        if (punteggio) punteggio.style.display = 'none';
+        const bottone = document.getElementById('btnScriviRecensione');
+        if (bottone) bottone.style.display = 'none';
+        const formVuoto = document.getElementById('recensioneForm');
+        if (formVuoto) formVuoto.style.display = 'none';
         return;
     }
 
