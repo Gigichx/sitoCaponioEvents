@@ -1,0 +1,84 @@
+# Caponio Events — note per chi lavora su questo sito
+
+Sito vetrina statico di Caponio Events, pubblicato su **GitHub Pages** dal branch `main`
+(cartella root). Nessun build, nessun `package.json`, nessun server: si modificano i file
+e si fa push.
+
+## Regole del progetto
+
+- **Resta statico.** GitHub Pages serve solo file statici: niente Node, niente PHP, niente
+  backend in questo repo.
+- **Niente build né dipendenze da installare.** Bootstrap 5 e Font Awesome arrivano da CDN,
+  il resto è HTML/CSS/JS scritto a mano.
+- **Copy e commenti in italiano.**
+- **Palette**: nero/dark (#0a0a0a–#1a1a1a) con rosso `--primary-red: #e63946`; titoli con
+  `.section-title`, testi chiari.
+- **Immagini artisti**: ritaglio 4:5 (`aspect-ratio` della card), soggetto centrato, senza
+  logo Caponio tagliato dal bordo.
+- **Niente segreti nel repo.** La chiave `anon` di Supabase è pubblica per definizione; la
+  `service_role` non deve mai finire qui.
+
+## Struttura
+
+```
+index.html            home: hero, eventi, servizi, collaboratori, chi siamo, artisti, album, recensioni, contatti
+galleria.html         galleria fotografica (193 immagini)
+static/CSS/style.css  stili principali (+ animation.css, galleria.css, recensioni.css)
+static/JS/script.js   menu, animazioni, caroselli, form contatti
+static/JS/galleria.js galleria e filtri
+static/JS/recensioni.js  sezione recensioni (client Supabase)
+static/CSS/IMG/       immagini locali (artisti 800x1000, galleria in thumbs/)
+supabase/schema-recensioni.sql  schema + permessi + bucket foto
+Documentation/        checklist e appunti di lavoro
+```
+
+## Recensioni (Supabase, piano gratuito)
+
+Il browser parla direttamente con Supabase via REST + Storage: nessuna libreria aggiunta.
+
+1. Creare un progetto gratuito su supabase.com.
+2. SQL Editor → eseguire `supabase/schema-recensioni.sql` (crea tabella `recensioni`,
+   bucket pubblico `recensioni`, permessi: lettura solo delle righe `approvata = true`,
+   inserimento consentito solo con `approvata = false`).
+3. Incollare *Project URL* e chiave *anon public* in `CONFIGURAZIONE` dentro
+   `static/JS/recensioni.js`.
+
+Finché la configurazione è vuota, la sezione e la voce di menu "Recensioni" restano
+nascoste: il sito online non mostra mai un modulo che non può funzionare.
+
+Moderazione: ogni recensione nasce non approvata. Per pubblicarla, Supabase → Table Editor →
+`recensioni` → `approvata = true`. Per scartarla, eliminare la riga (le foto restano nel
+bucket `recensioni`, si possono cancellare da Storage).
+
+## Caroselli (attenzione)
+
+- Gli artisti sono 19 in 5 slide (4+4+4+3+4), i collaboratori 8 in 3 slide (2+3+3).
+  Il raggruppamento è definito nell'HTML e **non** va riscritto via JavaScript.
+- Su mobile (`max-width: 767.98px`) le card di questi due caroselli vanno a piena larghezza
+  una sotto l'altra dentro la slide originale (vedi regole in `style.css`); non esiste più
+  l'adattamento JS che creava una slide per card.
+- `data-bs-interval="false"` su `collaboratoriCarousel` e `artistiCarousel`: niente
+  auto-avanzamento, perché le slide mobile sono alte e il contenuto va letto.
+- Il carosello "Eventi in Programma" ha ancora il suo adattamento mobile separato in
+  `script.js` (una slide per evento).
+
+## Provare in locale
+
+```bash
+python3 -m http.server 3000      # oppure: node /tmp/devserver.mjs "$PWD" 3000
+```
+
+Aprire http://127.0.0.1:3000/ (index) e http://127.0.0.1:3000/galleria.html.
+
+## Pubblicazione
+
+```bash
+git push origin main
+```
+
+GitHub Pages ricostruisce da solo in pochi minuti. Non esiste una fase di deploy separata.
+
+## Da fare / bug noti
+
+Vedi `Documentation/Checklist-domani.pdf` (28 novembre 2026): configurazione Supabase,
+test reali, antispam, immagini esterne `files.fm`, accessibilità, SEO, galleria.
