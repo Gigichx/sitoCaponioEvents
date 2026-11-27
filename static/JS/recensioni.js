@@ -1,0 +1,302 @@
+/* Sezione Recensioni: elenco, stelle e pubblicazione di una nuova recensione.
+   Il sito resta statico: il browser parla direttamente con Supabase (REST + Storage),
+   senza librerie aggiuntive e senza server da mantenere. */
+(function () {
+    'use strict';
+
+    /* ============================================================
+       CONFIGURAZIONE (una volta sola)
+       1. Crea un progetto gratuito su supabase.com
+       2. Supabase → SQL Editor → esegui supabase/schema-recensioni.sql
+       3. Supabase → Settings → API: copia "Project URL" e la chiave
+          "anon public" e incollali qui sotto
+       ============================================================ */
+    const CONFIGURAZIONE = {
+        url: '',
+        anonKey: '',
+    };
+
+    const config = window.RECENSIONI_SUPABASE || CONFIGURAZIONE;
+    const configurazioneCompleta = Boolean(
+        config.url && config.anonKey && !config.url.includes('IL-TUO-PROGETTO')
+    );
+
+    const sezione = document.getElementById('recensioni');
+    if (!sezione) return;
+
+    // Senza configurazione la sezione (e la voce di menu) resta nascosta,
+    // così il sito online non mostra un modulo che non può funzionare.
+    if (!configurazioneCompleta) {
+        sezione.hidden = true;
+        const voceMenu = document.querySelector('#navLinks a[href="#recensioni"], #navLinks a[href$="#recensioni"]');
+        if (voceMenu && voceMenu.parentElement) voceMenu.parentElement.hidden = true;
+        return;
+    }
+
+    const griglia = document.getElementById('recensioniGrid');
+    const mediaEl = document.getElementById('recensioniMedia');
+    const conteggioEl = document.getElementById('recensioniConteggio');
+    const stelleMediaEl = document.getElementById('recensioniMediaStelle');
+    const avvisoEl = document.getElementById('recensioniAvviso');
+    const form = document.getElementById('recensioneForm');
+    const btnScrivi = document.getElementById('btnScriviRecensione');
+    const statoEl = document.getElementById('recensioneStato');
+    const btnInvia = document.getElementById('recensioneInvia');
+    const campoStelle = document.getElementById('stelleInput');
+    const selettore = document.getElementById('starPicker');
+    const campoFoto = document.getElementById('recensioneFoto');
+
+    const MAX_FOTO = 3;
+    const MAX_FOTO_BYTES = 6 * 1024 * 1024;
+    const TIPI_FOTO = ['image/jpeg', 'image/png', 'image/webp', 'image/gif'];
+
+    let recensioni = [];
+    let voto = 0;
+
+    const base = config.url.replace(/\/+$/, '');
+
+    function intestazioniSupabase(extra) {
+        return Object.assign(
+            {
+                apikey: config.anonKey,
+                Authorization: `Bearer ${config.anonKey}`,
+            },
+            extra || {}
+        );
+    }
+
+    function iconeStelle(n) {
+        let html = '';
+        for (let i = 1; i <= 5; i++) {
+            html += `<i class="${i <= Math.round(n) ? 'fa-solid' : 'fa-regular'} fa-star"></i>`;
+        }
+        return html;
+    }
+
+    function dataItaliana(iso) {
+        const data = new Date(iso);
+        if (Number.isNaN(data.getTime())) return '';
+        return data.toLocaleDateString('it-IT', { day: 'numeric', month: 'long', year: 'numeric' });
+    }
+
+    function creaCard(recensione) {
+        const card = document.createElement('article');
+        card.className = 'recensione-card';
+
+        const intestazione = document.createElement('div');
+        intestazione.className = 'recensione-intestazione';
+
+        const avatar = document.createElement('span');
+        avatar.className = 'recensione-avatar';
+        avatar.setAttribute('aria-hidden', 'true');
+        avatar.textContent = `${(recensione.nome[0] || '')}${(recensione.cognome[0] || '')}`.toUpperCase();
+
+        const bloccoNome = document.createElement('div');
+        const nome = document.createElement('p');
+        nome.className = 'recensione-nome';
+        nome.textContent = `${recensione.nome} ${recensione.cognome}`;
+        bloccoNome.appendChild(nome);
+        bloccoNome.insertAdjacentHTML('beforeend', `<div class="stelle stelle-piccole">${iconeStelle(recensione.stelle)}</div>`);
+
+        intestazione.append(avatar, bloccoNome);
+
+        const testo = document.createElement('p');
+        testo.className = 'recensione-testo';
+        testo.textContent = recensione.testo;
+
+        card.append(intestazione, testo);
+
+        if (Array.isArray(recensione.foto) && recensione.foto.length) {
+            const grigliaFoto = document.createElement('div');
+            grigliaFoto.className = 'recensione-foto';
+            recensione.foto.forEach((url) => {
+                const link = document.createElement('a');
+                link.href = url;
+                link.target = '_blank';
+                link.rel = 'noopener';
+                const img = document.createElement('img');
+                img.src = url;
+                img.loading = 'lazy';
+                img.alt = `Foto di ${recensione.nome} ${recensione.cognome}`;
+                link.appendChild(img);
+                grigliaFoto.appendChild(link);
+            });
+            card.appendChild(grigliaFoto);
+        }
+
+        const data = document.createElement('p');
+        data.className = 'recensione-data';
+        data.textContent = dataItaliana(recensione.creato_at);
+        card.appendChild(data);
+
+        return card;
+    }
+
+    function disegna() {
+        griglia.innerHTML = '';
+
+        if (!recensioni.length) {
+            const vuoto = document.createElement('p');
+            vuoto.className = 'recensioni-vuote';
+            vuoto.textContent = 'Ancora nessuna recensione: racconta per primo la tua esperienza.';
+            griglia.appendChild(vuoto);
+        } else {
+            recensioni.forEach((recensione) => griglia.appendChild(creaCard(recensione)));
+        }
+
+        const totale = recensioni.length;
+        const media = totale ? recensioni.reduce((somma, r) => somma + r.stelle, 0) / totale : 0;
+
+        mediaEl.textContent = totale ? media.toFixed(1).replace('.', ',') : '—';
+        stelleMediaEl.innerHTML = totale ? iconeStelle(media) : '';
+        conteggioEl.textContent = totale === 0
+            ? 'Nessuna recensione'
+            : `${totale} ${totale === 1 ? 'recensione' : 'recensioni'}`;
+    }
+
+    function impostaVoto(valore) {
+        voto = valore;
+        campoStelle.value = valore ? String(valore) : '';
+        selettore.querySelectorAll('.star').forEach((stella) => {
+            const n = Number(stella.dataset.stelle);
+            stella.classList.toggle('attiva', n <= valore);
+            stella.setAttribute('aria-checked', n === valore ? 'true' : 'false');
+        });
+    }
+
+    selettore.querySelectorAll('.star').forEach((stella) => {
+        stella.addEventListener('click', () => impostaVoto(Number(stella.dataset.stelle)));
+    });
+
+    btnScrivi.addEventListener('click', () => {
+        form.hidden = !form.hidden;
+        btnScrivi.setAttribute('aria-expanded', String(!form.hidden));
+        if (!form.hidden) {
+            form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            form.querySelector('input[name="nome"]').focus({ preventScroll: true });
+        }
+    });
+
+    function messaggio(testo, tipo) {
+        statoEl.textContent = testo;
+        statoEl.className = `recensione-stato${tipo ? ` ${tipo}` : ''}`;
+    }
+
+    async function caricaFoto(file) {
+        const estensione = (file.name.split('.').pop() || 'jpg').toLowerCase().replace(/[^a-z0-9]/g, '');
+        const chiave = `${crypto.randomUUID()}.${estensione || 'jpg'}`;
+
+        const risposta = await fetch(`${base}/storage/v1/object/recensioni/${chiave}`, {
+            method: 'POST',
+            headers: intestazioniSupabase({
+                'Content-Type': file.type,
+                'x-upsert': 'false',
+            }),
+            body: file,
+        });
+
+        if (!risposta.ok) {
+            throw new Error('Una delle foto non è stata caricata. Riprova con un file più piccolo.');
+        }
+
+        return `${base}/storage/v1/object/public/recensioni/${chiave}`;
+    }
+
+    form.addEventListener('submit', async (evento) => {
+        evento.preventDefault();
+        messaggio('', '');
+        avvisoEl.hidden = true;
+
+        if (!voto) {
+            messaggio('Scegli quante stelle dare al tuo evento.', 'errore');
+            return;
+        }
+
+        const file = Array.from(campoFoto.files || []);
+        if (file.length > MAX_FOTO) {
+            messaggio(`Puoi allegare al massimo ${MAX_FOTO} foto.`, 'errore');
+            return;
+        }
+        for (const f of file) {
+            if (!TIPI_FOTO.includes(f.type)) {
+                messaggio('Le foto devono essere JPG, PNG, WEBP o GIF.', 'errore');
+                return;
+            }
+            if (f.size > MAX_FOTO_BYTES) {
+                messaggio('Ogni foto deve pesare meno di 6 MB.', 'errore');
+                return;
+            }
+        }
+
+        btnInvia.disabled = true;
+        messaggio('Invio in corso…', '');
+
+        try {
+            const foto = [];
+            for (const f of file) {
+                foto.push(await caricaFoto(f));
+            }
+
+            const risposta = await fetch(`${base}/rest/v1/recensioni`, {
+                method: 'POST',
+                headers: intestazioniSupabase({
+                    'Content-Type': 'application/json',
+                    Prefer: 'return=minimal',
+                }),
+                body: JSON.stringify({
+                    nome: form.elements.nome.value.trim(),
+                    cognome: form.elements.cognome.value.trim(),
+                    stelle: voto,
+                    testo: form.elements.testo.value.trim(),
+                    foto,
+                    approvata: false,
+                }),
+            });
+
+            if (!risposta.ok) {
+                const dettaglio = await risposta.json().catch(() => ({}));
+                throw new Error(dettaglio.message || 'Invio non riuscito, riprova.');
+            }
+
+            form.reset();
+            impostaVoto(0);
+            form.hidden = true;
+            btnScrivi.setAttribute('aria-expanded', 'false');
+            avvisoEl.hidden = false;
+            avvisoEl.className = 'recensioni-avviso ok';
+            avvisoEl.textContent = 'Grazie! La tua recensione sarà online dopo una rapida verifica.';
+        } catch (errore) {
+            messaggio(
+                errore instanceof TypeError
+                    ? 'Non riesco a contattare il servizio recensioni: riprova tra poco.'
+                    : errore.message,
+                'errore'
+            );
+        } finally {
+            btnInvia.disabled = false;
+        }
+    });
+
+    async function carica() {
+        try {
+            const risposta = await fetch(
+                `${base}/rest/v1/recensioni?select=nome,cognome,stelle,testo,foto,creato_at` +
+                    '&approvata=eq.true&order=creato_at.desc&limit=200',
+                { headers: intestazioniSupabase({ Accept: 'application/json' }) }
+            );
+
+            if (!risposta.ok) throw new Error('HTTP ' + risposta.status);
+
+            const dati = await risposta.json();
+            recensioni = Array.isArray(dati) ? dati : [];
+        } catch (errore) {
+            avvisoEl.hidden = false;
+            avvisoEl.className = 'recensioni-avviso';
+            avvisoEl.textContent = 'Le recensioni non sono raggiungibili in questo momento.';
+            conteggioEl.textContent = '';
+        }
+        disegna();
+    }
+
+    carica();
+})();
