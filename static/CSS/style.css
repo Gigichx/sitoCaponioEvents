@@ -1274,12 +1274,11 @@ section h3 strong {
 /* MOBILE - Frecce ai lati esterni del contenuto */
 @media (max-width: 768px) {
     .section-carousel {
-        padding: 0 50px;
-        /* Spazio generoso per le frecce ai lati */
+        padding: 0 48px;
+        /* Spazio per le frecce ai lati */
         overflow: visible;
-        width: 100vw;
-        margin-left: calc(-50vw + 50%);
-        /* Centra il container full-width rispetto alla sezione con padding */
+        width: 100%;
+        margin-left: 0;
         position: relative;
         left: 0;
         transform: none;
@@ -1324,6 +1323,21 @@ section h3 strong {
     .collaboratore-card {
         min-height: 420px;
         padding: 2rem 1.5rem;
+    }
+
+    /* Caroselli artisti e collaboratori: su mobile restano i gruppi originali
+       (4+4+4+3+4 artisti, 2+3+3 collaboratori) con le card una sotto l'altra,
+       invece di una slide per card. */
+    #artistiCarousel .carousel-item .row > div,
+    #collaboratoriCarousel .carousel-item .row > div {
+        flex: 0 0 100%;
+        max-width: 100%;
+    }
+
+    #collaboratori .section-carousel,
+    #collaboratori .carousel-inner,
+    #collaboratori .carousel-item {
+        min-height: 0;
     }
 }
 
