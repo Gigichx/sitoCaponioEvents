@@ -43,8 +43,9 @@ Il browser parla direttamente con Supabase via REST + Storage: nessuna libreria 
 3. Incollare *Project URL* e chiave *anon public* in `CONFIGURAZIONE` dentro
    `static/JS/recensioni.js`.
 
-Finché la configurazione è vuota, la sezione e la voce di menu "Recensioni" restano
-nascoste: il sito online non mostra mai un modulo che non può funzionare.
+La configurazione attuale punta al progetto Supabase esistente (vedi `CONFIGURAZIONE` in
+`static/JS/recensioni.js`). Se le due stringhe restano vuote, la sezione resta visibile ma
+in stato "in arrivo": spariscono modulo e punteggio, così non si può inviare nulla.
 
 Moderazione: ogni recensione nasce non approvata. Per pubblicarla, Supabase → Table Editor →
 `recensioni` → `approvata = true`. Per scartarla, eliminare la riga (le foto restano nel
@@ -52,11 +53,16 @@ bucket `recensioni`, si possono cancellare da Storage).
 
 ## Caroselli (attenzione)
 
-- Gli artisti sono 19 in 5 slide (4+4+4+3+4), i collaboratori 8 in 3 slide (2+3+3).
+- Gli artisti sono 19 in 5 slide (4+4+4+4+3), i collaboratori 8 in 3 slide (2+3+3).
   Il raggruppamento è definito nell'HTML e **non** va riscritto via JavaScript.
 - Su mobile (`max-width: 767.98px`) le card di questi due caroselli vanno a piena larghezza
   una sotto l'altra dentro la slide originale (vedi regole in `style.css`); non esiste più
   l'adattamento JS che creava una slide per card.
+- Le immagini artista sono 4:5 e su mobile la card usa lo stesso 4:5 (non 3:4), così nessuna
+  foto viene tagliata ai lati.
+- CSS e JS locali sono richiamati con `?v=...` in `index.html` e `galleria.html`: a ogni
+  modifica va cambiata la versione, altrimenti GitHub Pages continua a servire la cache
+  (10 minuti) e il browser mostra il file vecchio.
 - `data-bs-interval="false"` su `collaboratoriCarousel` e `artistiCarousel`: niente
   auto-avanzamento, perché le slide mobile sono alte e il contenuto va letto.
 - Il carosello "Eventi in Programma" ha ancora il suo adattamento mobile separato in
