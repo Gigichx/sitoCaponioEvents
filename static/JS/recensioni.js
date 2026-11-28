@@ -12,8 +12,8 @@
           "anon public" e incollali qui sotto
        ============================================================ */
     const CONFIGURAZIONE = {
-        url: '',
-        anonKey: '',
+        url: 'https://wifkyuvhzduzszngrstq.supabase.co',
+        anonKey: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6IndpZmt5dXZoemR1enN6bmdyc3RxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU3OTk2MjIsImV4cCI6MjExMTM3NTYyMn0.N-Vg_l8gdncFpDVLS94eRYjlcqZomeWawL7gUUA0TkU',
     };
 
     const config = window.RECENSIONI_SUPABASE || CONFIGURAZIONE;

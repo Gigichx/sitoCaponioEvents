@@ -1647,7 +1647,8 @@ section h3 strong {
     }
 
     .artista-image-container {
-        aspect-ratio: 3/4;
+        /* stesso formato delle foto (4:5): su mobile nessuna immagine viene tagliata ai lati */
+        aspect-ratio: 4/5;
     }
 
     .artista-content h3 {

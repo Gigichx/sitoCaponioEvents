@@ -16,6 +16,11 @@ create index if not exists recensioni_creato_at on public.recensioni (creato_at 
 
 alter table public.recensioni enable row level security;
 
+-- Permessi di tabella per il ruolo anonimo: le policy RLS da sole non bastano,
+-- senza questi GRANT il sito riceve "permission denied for table recensioni".
+grant usage on schema public to anon;
+grant select, insert on public.recensioni to anon;
+
 -- Il sito può leggere solo le recensioni approvate.
 drop policy if exists "recensioni leggibili" on public.recensioni;
 create policy "recensioni leggibili" on public.recensioni
