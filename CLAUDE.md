@@ -13,8 +13,9 @@ e si fa push.
 - **Copy e commenti in italiano.**
 - **Palette**: nero/dark (#0a0a0a–#1a1a1a) con rosso `--primary-red: #e63946`; titoli con
   `.section-title`, testi chiari.
-- **Immagini artisti**: ritaglio 4:5 (`aspect-ratio` della card), soggetto centrato, senza
-  logo Caponio tagliato dal bordo.
+- **Immagini artisti**: le foto `files.fm` sono 4:5 e riempiono la card; le quattro foto
+  locali in `static/CSS/IMG/artisti/` restano quadrate e si vedono **intere**
+  (`object-fit: contain`), senza ritagli né ritocchi.
 - **Niente segreti nel repo.** La chiave `anon` di Supabase è pubblica per definizione; la
   `service_role` non deve mai finire qui.
 

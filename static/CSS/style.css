@@ -1538,6 +1538,17 @@ section h3 strong {
     transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
+/* Le quattro foto locali sono quadrate, come i post da cui arrivano: la card
+   usa una cornice quadrata e mostra la foto intera, senza ritagli. */
+.artista-image-container.artista-foto-quadrata {
+    aspect-ratio: 1 / 1;
+}
+
+.artista-image-container img[src*="IMG/artisti/"] {
+    object-fit: cover;
+    background: #111;
+}
+
 .artista-card:hover .artista-image-container img {
     transform: scale(1.08);
 }
@@ -2254,3 +2265,31 @@ footer {
 /* Rimosse regole duplicate per carosello qui, gestite nella sezione Caroselli */
 
 /*
+/* ============================================
+   PALLINI CAROSELLI ARTISTI E COLLABORATORI (MOBILE)
+   Su mobile c'è una card per slide: i pallini sono più piccoli e vanno a capo,
+   così 19 elementi non si sovrappongono né escono dallo schermo.
+   ============================================ */
+@media (max-width: 767.98px) {
+    #artistiCarousel .carousel-indicators,
+    #collaboratoriCarousel .carousel-indicators {
+        flex-wrap: wrap;
+        row-gap: 6px;
+        bottom: -52px;
+        margin: 0 6%;
+        padding: 0;
+    }
+
+    #artistiCarousel .carousel-indicators button,
+    #collaboratoriCarousel .carousel-indicators button {
+        width: 6px;
+        height: 6px;
+        margin: 0 3px;
+    }
+
+    #artistiCarousel .carousel-indicators button.active,
+    #collaboratoriCarousel .carousel-indicators button.active {
+        width: 8px;
+        height: 8px;
+    }
+}

@@ -222,6 +222,23 @@
             return;
         }
 
+        // Controlli allineati ai vincoli del database, con messaggi leggibili
+        const nome = form.elements.nome.value.trim();
+        const cognome = form.elements.cognome.value.trim();
+        const testo = form.elements.testo.value.trim();
+        if (nome.length < 2 || cognome.length < 2) {
+            messaggio('Nome e cognome devono avere almeno 2 lettere.', 'errore');
+            return;
+        }
+        if (testo.length < 3) {
+            messaggio('Scrivi almeno qualche parola nella recensione.', 'errore');
+            return;
+        }
+        if (testo.length > 1200) {
+            messaggio('La recensione non può superare i 1200 caratteri.', 'errore');
+            return;
+        }
+
         const file = Array.from(campoFoto.files || []);
         if (file.length > MAX_FOTO) {
             messaggio(`Puoi allegare al massimo ${MAX_FOTO} foto.`, 'errore');
@@ -265,11 +282,15 @@
 
             if (!risposta.ok) {
                 const dettaglio = await risposta.json().catch(() => ({}));
+                if (dettaglio.code === '23514') {
+                    throw new Error('Un campo non rispetta i limiti: nome e cognome almeno 2 lettere, recensione almeno 3 caratteri.');
+                }
                 throw new Error(dettaglio.message || 'Invio non riuscito, riprova.');
             }
 
             form.reset();
             impostaVoto(0);
+            messaggio('', '');
             form.hidden = true;
             btnScrivi.setAttribute('aria-expanded', 'false');
             avvisoEl.hidden = false;

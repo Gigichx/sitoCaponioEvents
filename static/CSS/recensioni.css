@@ -11,9 +11,10 @@
     margin: 0 auto 2.5rem;
     padding: 0 1.5rem;
     display: flex;
-    flex-wrap: wrap;
+    flex-direction: column;
     align-items: center;
-    justify-content: space-between;
+    justify-content: center;
+    text-align: center;
     gap: 1.5rem;
 }
 
@@ -21,6 +22,10 @@
     display: flex;
     align-items: center;
     gap: 1rem;
+}
+
+.recensioni-media:empty {
+    display: none;
 }
 
 .recensioni-media {
@@ -279,6 +284,22 @@
 }
 
 @media (max-width: 768px) {
+    .recensioni-top {
+        flex-direction: column;
+        align-items: center;
+        padding: 0 1.25rem;
+        gap: 1.25rem;
+    }
+
+    .recensioni-grid {
+        padding: 0 1.25rem;
+        grid-template-columns: 1fr;
+    }
+
+    .recensioni-avviso {
+        margin: -1rem 1.25rem 2rem;
+    }
+
     .recensione-riga {
         grid-template-columns: 1fr;
     }
@@ -291,5 +312,9 @@
 
     .recensioni-media {
         font-size: 2.3rem;
+    }
+
+    .star-picker .star {
+        font-size: 1.6rem;
     }
 }

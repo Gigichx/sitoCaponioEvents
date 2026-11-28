@@ -754,3 +754,92 @@ document.addEventListener("DOMContentLoaded", () => {
         t = setTimeout(apply, 200);
     });
 });
+
+// ============================================
+// CAROSELLI ARTISTI E COLLABORATORI SU MOBILE
+// Da telefono una card per slide, come la sezione Eventi.
+// Pallini e frecce seguono il numero di slide; su desktop tornano i gruppi originali.
+// ============================================
+document.addEventListener("DOMContentLoaded", () => {
+    const caroselli = document.querySelectorAll("#artistiCarousel, #collaboratoriCarousel");
+
+    caroselli.forEach((carousel) => {
+        const inner = carousel.querySelector(".carousel-inner");
+        if (!inner) return;
+
+        const indicatori = carousel.querySelector(".carousel-indicators");
+        const htmlOriginale = inner.innerHTML;
+        const indicatoriOriginali = indicatori ? indicatori.innerHTML : "";
+        const isMobile = () => window.matchMedia("(max-width: 767.98px)").matches;
+
+        let inMobile = null;
+
+        const costruisciIndicatori = (quanti) => {
+            if (!indicatori) return;
+            indicatori.innerHTML = "";
+            for (let i = 0; i < quanti; i++) {
+                const bottone = document.createElement("button");
+                bottone.type = "button";
+                bottone.setAttribute("data-bs-target", "#" + carousel.id);
+                bottone.setAttribute("data-bs-slide-to", String(i));
+                bottone.setAttribute("aria-label", `Slide ${i + 1}`);
+                if (i === 0) {
+                    bottone.className = "active";
+                    bottone.setAttribute("aria-current", "true");
+                }
+                indicatori.appendChild(bottone);
+            }
+            indicatori.style.display = "";
+        };
+
+        const reinizializza = () => {
+            if (typeof bootstrap === "undefined" || !bootstrap.Carousel) return;
+            bootstrap.Carousel.getOrCreateInstance(carousel).dispose();
+            new bootstrap.Carousel(carousel, { ride: false, interval: false, wrap: true });
+        };
+
+        const applica = () => {
+            const mobile = isMobile();
+            if (mobile === inMobile) return;
+            inMobile = mobile;
+
+            if (mobile) {
+                const colonne = Array.from(inner.querySelectorAll(".row > div"));
+                inner.innerHTML = "";
+
+                colonne.forEach((colonna, indice) => {
+                    const slide = document.createElement("div");
+                    slide.className = "carousel-item" + (indice === 0 ? " active" : "");
+
+                    const riga = document.createElement("div");
+                    riga.className = "row g-4 justify-content-center";
+
+                    const copia = colonna.cloneNode(true);
+                    copia.className = "col-12";
+
+                    riga.appendChild(copia);
+                    slide.appendChild(riga);
+                    inner.appendChild(slide);
+                });
+
+                costruisciIndicatori(colonne.length);
+            } else {
+                inner.innerHTML = htmlOriginale;
+                if (indicatori) {
+                    indicatori.innerHTML = indicatoriOriginali;
+                    indicatori.style.display = "";
+                }
+            }
+
+            reinizializza();
+        };
+
+        applica();
+
+        let timer;
+        window.addEventListener("resize", () => {
+            clearTimeout(timer);
+            timer = setTimeout(applica, 200);
+        });
+    });
+});

@@ -6,7 +6,7 @@ create table if not exists public.recensioni (
     nome       text not null check (char_length(nome) between 2 and 60),
     cognome    text not null check (char_length(cognome) between 2 and 60),
     stelle     smallint not null check (stelle between 1 and 5),
-    testo      text not null check (char_length(testo) between 10 and 1200),
+    testo      text not null check (char_length(testo) between 3 and 1200),
     foto       text[] not null default '{}',
     approvata  boolean not null default false,
     creato_at  timestamptz not null default now()
