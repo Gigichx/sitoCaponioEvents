@@ -44,7 +44,5 @@ create policy "foto recensioni caricamento" on storage.objects
     for insert to anon
     with check (bucket_id = 'recensioni');
 
-drop policy if exists "foto recensioni lettura" on storage.objects;
-create policy "foto recensioni lettura" on storage.objects
-    for select
-    using (bucket_id = 'recensioni');
+-- Nessuna policy di SELECT: il bucket è pubblico, le foto si aprono per URL e nessuno
+-- può elencare il contenuto del bucket (Supabase segnala la lettura ampia come rischio).
