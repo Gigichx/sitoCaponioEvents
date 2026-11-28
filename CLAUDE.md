@@ -48,9 +48,10 @@ La configurazione attuale punta al progetto Supabase esistente (vedi `CONFIGURAZ
 `static/JS/recensioni.js`). Se le due stringhe restano vuote, la sezione resta visibile ma
 in stato "in arrivo": spariscono modulo e punteggio, così non si può inviare nulla.
 
-Moderazione: ogni recensione nasce non approvata. Per pubblicarla, Supabase → Table Editor →
-`recensioni` → `approvata = true`. Per scartarla, eliminare la riga (le foto restano nel
-bucket `recensioni`, si possono cancellare da Storage).
+Le recensioni sono **pubbliche appena inviate**: nascono con `approvata = true` e il sito
+ricarica l'elenco subito dopo l'invio. Per nasconderne una, Supabase → Table Editor →
+`recensioni` → `approvata = false`. Per eliminarla, cancellare la riga e la foto dal bucket
+`recensioni`.
 
 ## Caroselli (attenzione)
 

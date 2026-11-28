@@ -8,7 +8,7 @@ create table if not exists public.recensioni (
     stelle     smallint not null check (stelle between 1 and 5),
     testo      text not null check (char_length(testo) between 3 and 1200),
     foto       text[] not null default '{}',
-    approvata  boolean not null default false,
+    approvata  boolean not null default true,
     creato_at  timestamptz not null default now()
 );
 
@@ -27,11 +27,12 @@ create policy "recensioni leggibili" on public.recensioni
     for select to anon
     using (approvata);
 
--- Il sito può inserire recensioni, sempre e solo come non approvate.
+-- Le recensioni inviate dal sito sono subito visibili: nascono approvate.
+-- Resta possibile nasconderne una mettendo approvata = false dal Table Editor.
 drop policy if exists "invio recensioni" on public.recensioni;
 create policy "invio recensioni" on public.recensioni
     for insert to anon
-    with check (approvata = false);
+    with check (true);
 
 -- Bucket pubblico per le foto allegate alle recensioni.
 insert into storage.buckets (id, name, public)

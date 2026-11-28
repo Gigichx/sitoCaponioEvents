@@ -276,7 +276,7 @@
                     stelle: voto,
                     testo: form.elements.testo.value.trim(),
                     foto,
-                    approvata: false,
+                    approvata: true,
                 }),
             });
 
@@ -295,7 +295,8 @@
             btnScrivi.setAttribute('aria-expanded', 'false');
             avvisoEl.hidden = false;
             avvisoEl.className = 'recensioni-avviso ok';
-            avvisoEl.textContent = 'Grazie! La tua recensione sarà online dopo una rapida verifica.';
+            avvisoEl.textContent = 'Grazie! La tua recensione è ora online.';
+            carica();
         } catch (errore) {
             messaggio(
                 errore instanceof TypeError
