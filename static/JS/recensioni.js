@@ -157,7 +157,7 @@
         const totale = recensioni.length;
         const media = totale ? recensioni.reduce((somma, r) => somma + r.stelle, 0) / totale : 0;
 
-        mediaEl.textContent = totale ? media.toFixed(1).replace('.', ',') : '—';
+        mediaEl.textContent = totale ? media.toFixed(1).replace('.', ',') : '';
         stelleMediaEl.innerHTML = totale ? iconeStelle(media) : '';
         conteggioEl.textContent = totale === 0
             ? 'Nessuna recensione'
