@@ -72,13 +72,14 @@
     font-size: 0.95rem;
 }
 
-.recensioni-grid {
+.recensioni-carousel {
     max-width: 1100px;
-    margin: 0 auto;
+    margin: 0 auto 3.5rem;
     padding: 0 1.5rem;
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-    gap: 1.5rem;
+}
+
+.recensioni-carousel .carousel-inner {
+    padding-bottom: 0.25rem;
 }
 
 .recensioni-vuote {
@@ -88,6 +89,8 @@
     padding: 2rem 0;
 }
 
+/* Tutte le card hanno la stessa altezza: il testo è limitato a 4 righe e,
+   se la recensione è più lunga, compare il pulsante "Leggi tutto". */
 .recensione-card {
     background: rgba(15, 15, 15, 0.9);
     border: 1px solid rgba(255, 255, 255, 0.08);
@@ -96,6 +99,13 @@
     display: flex;
     flex-direction: column;
     gap: 0.9rem;
+    height: 26rem;
+    overflow: hidden;
+}
+
+.recensione-card.espansa {
+    height: auto;
+    overflow: visible;
 }
 
 .recensione-intestazione {
@@ -129,6 +139,38 @@
     line-height: 1.6;
     white-space: pre-line;
     overflow-wrap: anywhere;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 4;
+    overflow: hidden;
+}
+
+.recensione-card.espansa .recensione-testo {
+    display: block;
+    -webkit-line-clamp: none;
+    overflow: visible;
+}
+
+.recensione-leggi {
+    align-self: flex-start;
+    margin: 0;
+    padding: 0;
+    background: none;
+    border: 0;
+    color: var(--primary-red);
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.recensione-leggi:hover {
+    color: var(--white);
+}
+
+.recensione-leggi[hidden] {
+    display: none;
 }
 
 .recensione-foto {
@@ -147,6 +189,7 @@
 
 .recensione-data {
     margin: 0;
+    margin-top: auto;
     font-size: 0.8rem;
     color: rgba(255, 255, 255, 0.45);
 }
@@ -291,9 +334,8 @@
         gap: 1.25rem;
     }
 
-    .recensioni-grid {
-        padding: 0 1.25rem;
-        grid-template-columns: 1fr;
+    .recensioni-carousel {
+        padding: 0 48px;
     }
 
     .recensioni-avviso {

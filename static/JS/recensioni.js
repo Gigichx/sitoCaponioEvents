@@ -40,10 +40,17 @@
         if (bottone) bottone.style.display = 'none';
         const formVuoto = document.getElementById('recensioneForm');
         if (formVuoto) formVuoto.style.display = 'none';
+        const caroselloVuoto = document.getElementById('recensioniCarousel');
+        if (caroselloVuoto) {
+            caroselloVuoto.querySelectorAll('.carousel-control-prev, .carousel-control-next, .carousel-indicators')
+                .forEach((elemento) => { elemento.style.display = 'none'; });
+        }
         return;
     }
 
     const griglia = document.getElementById('recensioniGrid');
+    const carosello = document.getElementById('recensioniCarousel');
+    const indicatori = document.getElementById('recensioniIndicatori');
     const mediaEl = document.getElementById('recensioniMedia');
     const conteggioEl = document.getElementById('recensioniConteggio');
     const stelleMediaEl = document.getElementById('recensioniMediaStelle');
@@ -114,7 +121,19 @@
         testo.className = 'recensione-testo';
         testo.textContent = recensione.testo;
 
-        card.append(intestazione, testo);
+        // "Leggi tutto": il testo è limitato a 4 righe, il pulsante compare solo
+        // quando la recensione viene tagliata (misurato quando la card è visibile).
+        const leggiTutto = document.createElement('button');
+        leggiTutto.type = 'button';
+        leggiTutto.className = 'recensione-leggi';
+        leggiTutto.textContent = 'Leggi tutto';
+        leggiTutto.hidden = true;
+        leggiTutto.addEventListener('click', () => {
+            const espansa = card.classList.toggle('espansa');
+            leggiTutto.textContent = espansa ? 'Mostra meno' : 'Leggi tutto';
+        });
+
+        card.append(intestazione, testo, leggiTutto);
 
         if (Array.isArray(recensione.foto) && recensione.foto.length) {
             const grigliaFoto = document.createElement('div');
@@ -142,16 +161,96 @@
         return card;
     }
 
+    // Quante card per slide: 3 su desktop, 2 su tablet, 1 su telefono.
+    function cardPerSlide() {
+        if (window.matchMedia('(max-width: 767.98px)').matches) return 1;
+        if (window.matchMedia('(max-width: 991.98px)').matches) return 2;
+        return 3;
+    }
+
+    function costruisciIndicatori(quante) {
+        if (!indicatori) return;
+        indicatori.innerHTML = '';
+        for (let i = 0; i < quante; i++) {
+            const bottone = document.createElement('button');
+            bottone.type = 'button';
+            bottone.setAttribute('data-bs-target', '#recensioniCarousel');
+            bottone.setAttribute('data-bs-slide-to', String(i));
+            bottone.setAttribute('aria-label', `Recensioni ${i + 1}`);
+            if (i === 0) {
+                bottone.className = 'active';
+                bottone.setAttribute('aria-current', 'true');
+            }
+            indicatori.appendChild(bottone);
+        }
+    }
+
+    function mostraControlli(visibili) {
+        if (!carosello) return;
+        [
+            indicatori,
+            carosello.querySelector('.carousel-control-prev'),
+            carosello.querySelector('.carousel-control-next'),
+        ].forEach((elemento) => {
+            if (elemento) elemento.style.display = visibili ? '' : 'none';
+        });
+    }
+
+    function avviaCarosello() {
+        if (!carosello || typeof bootstrap === 'undefined' || !bootstrap.Carousel) return;
+        bootstrap.Carousel.getOrCreateInstance(carosello).dispose();
+        new bootstrap.Carousel(carosello, { ride: false, interval: false, wrap: true });
+    }
+
+    // Il pulsante "Leggi tutto" serve solo se il testo supera le 4 righe:
+    // si misura sulla slide visibile, perché le altre sono nascoste.
+    function misuraLeggiTutto() {
+        griglia.querySelectorAll('.carousel-item.active .recensione-card').forEach((card) => {
+            const testo = card.querySelector('.recensione-testo');
+            const bottone = card.querySelector('.recensione-leggi');
+            if (!testo || !bottone || card.classList.contains('espansa')) return;
+            if (testo.scrollHeight - testo.clientHeight > 2) bottone.hidden = false;
+        });
+    }
+
     function disegna() {
+        const perSlide = cardPerSlide();
         griglia.innerHTML = '';
 
         if (!recensioni.length) {
+            const slideVuota = document.createElement('div');
+            slideVuota.className = 'carousel-item active';
             const vuoto = document.createElement('p');
             vuoto.className = 'recensioni-vuote';
             vuoto.textContent = 'Ancora nessuna recensione: racconta per primo la tua esperienza.';
-            griglia.appendChild(vuoto);
+            slideVuota.appendChild(vuoto);
+            griglia.appendChild(slideVuota);
+            mostraControlli(false);
+            avviaCarosello();
         } else {
-            recensioni.forEach((recensione) => griglia.appendChild(creaCard(recensione)));
+            for (let inizio = 0; inizio < recensioni.length; inizio += perSlide) {
+                const slide = document.createElement('div');
+                slide.className = 'carousel-item' + (inizio === 0 ? ' active' : '');
+
+                const riga = document.createElement('div');
+                riga.className = 'row g-4 justify-content-center';
+
+                recensioni.slice(inizio, inizio + perSlide).forEach((recensione) => {
+                    const colonna = document.createElement('div');
+                    colonna.className = 'col-12 col-md-6 col-lg-4';
+                    colonna.appendChild(creaCard(recensione));
+                    riga.appendChild(colonna);
+                });
+
+                slide.appendChild(riga);
+                griglia.appendChild(slide);
+            }
+
+            const quante = Math.ceil(recensioni.length / perSlide);
+            costruisciIndicatori(quante);
+            mostraControlli(quante > 1);
+            avviaCarosello();
+            misuraLeggiTutto();
         }
 
         const totale = recensioni.length;
@@ -329,6 +428,24 @@
         }
         disegna();
     }
+
+    if (carosello) {
+        carosello.addEventListener('slid.bs.carousel', misuraLeggiTutto);
+    }
+
+    // Se cambia il numero di card per slide (rotazione o ridimensionamento),
+    // il carosello viene ricostruito con il nuovo raggruppamento.
+    let perSlideCorrente = cardPerSlide();
+    let timerRidimensiona;
+    window.addEventListener('resize', () => {
+        clearTimeout(timerRidimensiona);
+        timerRidimensiona = setTimeout(() => {
+            const per = cardPerSlide();
+            if (per === perSlideCorrente) return;
+            perSlideCorrente = per;
+            disegna();
+        }, 200);
+    });
 
     carica();
 })();

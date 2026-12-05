@@ -23,7 +23,7 @@ e si fa push.
 
 ```
 index.html            home: hero, eventi, servizi, collaboratori, chi siamo, artisti, album, recensioni, contatti
-galleria.html         galleria fotografica (193 immagini)
+galleria.html         galleria fotografica (187 immagini)
 static/CSS/style.css  stili principali (+ animation.css, galleria.css, recensioni.css)
 static/JS/script.js   menu, animazioni, caroselli, form contatti
 static/JS/galleria.js galleria e filtri
@@ -53,9 +53,15 @@ ricarica l'elenco subito dopo l'invio. Per nasconderne una, Supabase → Table E
 `recensioni` → `approvata = false`. Per eliminarla, cancellare la riga e la foto dal bucket
 `recensioni`.
 
+L'elenco è un carosello (`#recensioniCarousel`): 3 card per slide su desktop, 2 su tablet,
+1 su telefono, ricostruito da `recensioni.js` al cambio di breakpoint. Tutte le card hanno
+altezza fissa (26rem); il testo è limitato a 4 righe e, se la recensione è più lunga,
+compare "Leggi tutto" (che diventa "Mostra meno"). Con una sola slide pallini e frecce
+restano nascosti.
+
 ## Caroselli (attenzione)
 
-- Gli artisti sono 19 in 5 slide (4+4+4+4+3), i collaboratori 8 in 3 slide (2+3+3).
+- Gli artisti sono 17 in 5 slide (3+4+3+4+3), i collaboratori 7 in 3 slide (2+2+3).
   Il raggruppamento è definito nell'HTML e **non** va riscritto via JavaScript.
 - Su mobile (`max-width: 767.98px`) le card di questi due caroselli vanno a piena larghezza
   una sotto l'altra dentro la slide originale (vedi regole in `style.css`); non esiste più
